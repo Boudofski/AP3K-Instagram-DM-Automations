@@ -154,17 +154,22 @@ export default function HomeHero() {
           </> : copy.description}
         </p>
         <div className={styles.heroProof}>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href={localizePublicPath("/sign-up", locale)}>{copy.cta}</Link>
+          </div>
           <div className={styles.mobileScene} role="img" aria-label={copy.demoDescription}>
             <div className={styles.mobileLeftWing} aria-hidden="true">
               <div className={styles.mobilePhoto} />
               <div className={styles.mobileComment} />
             </div>
+            <span className={styles.mobileSignal} aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
             <div className={styles.mobileRightWing} aria-hidden="true">
               <div className={styles.mobileDm} />
             </div>
-          </div>
-          <div className={styles.actions}>
-            <Link className={styles.primary} href={localizePublicPath("/sign-up", locale)}>{copy.cta}</Link>
           </div>
           <div className={styles.trust}>
             <p>{copy.audience}</p>
