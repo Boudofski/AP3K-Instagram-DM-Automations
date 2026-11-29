@@ -1,4 +1,4 @@
-.space { height: 68px; }
+.space { height: var(--ap3k-public-nav-space); }
 .nav { position: fixed; z-index: 50; top: 24px; left: 50%; transform: translateX(-50%); width: max-content; min-width: 532px; max-width: calc(100% - 32px); padding: 12px 17px; border-radius: 999px; background: rgba(239,237,243,.72); backdrop-filter: blur(16px); color: #374151; }
 :global(.dark) .nav { background: rgba(32,30,43,.8); color: #d6d0e4; }
 .row, .brand, .links { display: flex; align-items: center; }
