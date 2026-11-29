@@ -51,7 +51,7 @@ export default function HomeShowcase({ locale: fixedLocale, autoPlay = true, con
     </motion.div>
   </AnimatePresence>;
 
-  return <section ref={section} className={`${styles.section} ${inter.className} ${contained ? styles.contained : styles.home}`} aria-labelledby={!contained || desktop ? "automatic-heading" : "automatic-heading-mobile"} lang={locale} data-playing={playing} data-autoplay={autoPlay && reduced === false}>
+  return <section ref={section} className={`${styles.section} ${inter.className} ${contained ? styles.contained : styles.home}`} aria-labelledby={!contained || desktop ? "automatic-heading" : "automatic-heading-mobile"} lang={locale} data-playing={playing} data-autoplay={autoPlay}>
     <div className={styles.desktop} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
       <motion.div aria-hidden="true" className={`${styles.wing} ${styles.left}`} style={reduced !== false ? (desktop ? { rotate: -12 } : {}) : desktop ? { x: leftX, rotate: leftRotate, opacity } : { x: phoneLeft, y: phoneLift, opacity: phoneOpacity }}>{art("l")}</motion.div>
       <div className={styles.panel}>
