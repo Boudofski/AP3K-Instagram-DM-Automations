@@ -560,3 +560,14 @@
 .capacityGrid strong { font-size: 28px; color: var(--accent); font-variant-numeric: tabular-nums; }
 .capacity .capacityNote { font-size: 12px; }
 @media (max-width: 600px) { .capacity { padding: 20px; } .capacityGrid { grid-template-columns: minmax(0, 1fr); } }
+
+.hero { padding-block-start: clamp(18px, 4vw, 52px); }
+.hero h1 { font-size: clamp(32px, 4.7vw, 58px); line-height: 1.12; text-wrap: balance; }
+.hero p { max-width: 48ch; font-size: clamp(14px, 1.45vw, 17px); line-height: 1.65; text-wrap: pretty; }
+.pricingPage:lang(ar) :is(.hero h1, .name h2) { letter-spacing: normal; }
+.card { border: 1px solid var(--ap3k-public-line); box-shadow: var(--ap3k-public-shadow); }
+.featured { border-color: #9458ef; box-shadow: 0 26px 58px -35px #6a35ca; }
+.toggle { border: 1px solid var(--ap3k-public-line); }
+.toggle button { min-height: 38px; }
+.capacity { border-color: var(--ap3k-public-line); box-shadow: var(--ap3k-public-shadow); }
+@media (max-width: 600px) { .toggle button { min-height: 44px; } }

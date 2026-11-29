@@ -749,3 +749,7 @@
     transform: none;
   }
 }
+
+.page { background-image: var(--ap3k-public-studio); background-repeat: no-repeat; background-size: 100% min(720px, 100svh); }
+.hero h1 { text-wrap: balance; }
+.hero:lang(ar) h1 { letter-spacing: normal; }

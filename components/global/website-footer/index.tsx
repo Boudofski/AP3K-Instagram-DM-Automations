@@ -47,7 +47,7 @@ export default function WebsiteFooter() {
   const linkClass = "rounded-sm text-slate-600 hover:text-slate-950 hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 dark:text-slate-400 dark:hover:text-white";
 
   return (
-    <footer className="relative z-10 border-t border-slate-200 bg-white px-5 py-9 dark:border-white/10 dark:bg-[#080911] sm:px-8 lg:px-12 lg:py-12">
+    <footer className="relative z-10 border-t border-[var(--ap3k-public-line)] bg-[#fcfbff] px-5 py-9 dark:bg-[#100d1a] sm:px-8 lg:px-12 lg:py-12">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div className="min-w-0">

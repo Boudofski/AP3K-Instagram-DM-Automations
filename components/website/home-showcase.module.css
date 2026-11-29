@@ -81,3 +81,26 @@
  .home .right { grid-area: 2 / 2; }
  .home .art { inset: 10px; }
 }
+
+.section { background-image: radial-gradient(ellipse at 50% 0%, #8d58e819, transparent 67%); }
+.panel { outline: 1px solid var(--ap3k-public-line); outline-offset: -1px; box-shadow: var(--ap3k-public-shadow); }
+.wing { outline: 1px solid var(--ap3k-public-line); outline-offset: -1px; box-shadow: var(--ap3k-public-shadow); }
+.options button { position: relative; }
+.options button[aria-pressed="true"] { background: #9252e915; }
+.active { background-size: 100% 100%; }
+.progress {
+  display: none;
+  position: absolute;
+  inset-inline: 9px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8041e9, #d55b9b);
+  transform-origin: left center;
+}
+.section:lang(ar) .progress { transform-origin: right center; }
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-autoplay="true"] .progress { display: block; animation: showcase-progress 5s linear both paused; }
+  .section[data-playing="true"] .progress { animation-play-state: running; }
+}
+@keyframes showcase-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

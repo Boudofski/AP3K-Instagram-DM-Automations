@@ -24,7 +24,7 @@ const ESSENTIAL_GUIDES = [
 ] as const;
 
 export default function ResourcesPage() {
-  return <div className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
+  return <div className="ap3k-public-atmosphere min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
     <WebsiteNav />
     <main>
       <section className="mx-auto max-w-5xl px-4 pb-12 pt-20 text-center sm:px-8">
