@@ -167,3 +167,14 @@
 
 @media(max-width:1199px){:global([dir="rtl"]) .headerActions{margin-left:0;margin-right:auto}}
 @media(max-width:799px){:global([dir="rtl"]) .main{margin-right:0}}
+
+.homeIntro { padding: clamp(20px, 3.6vw, 48px); background: var(--ap3k-public-studio); border: 1px solid var(--ap3k-public-line); border-radius: 24px; }
+.homeIntro h1, .article h1 { font-size: clamp(29px, 3.6vw, 46px); text-wrap: balance; }
+.homeIntro:lang(ar) h1, .article h1:lang(ar) { letter-spacing: normal; }
+.topicArt { background: var(--ap3k-public-studio), var(--docs-soft); }
+.prose ul,.prose ol { padding-inline-start:24px; padding-inline-end:0; }
+.prose li { padding-inline-start:3px; padding-inline-end:0; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .topic { transition: translate .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .topic:hover { translate: 0 -3px; }
+}

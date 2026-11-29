@@ -452,3 +452,20 @@
   .ap3k-app-shell button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]), .ap3k-table-action, .ap3k-table-action-danger { min-height: 44px; }
   .ap3k-input, .ap3k-textarea, .ap3k-select { font-size: 16px; }
 }
+
+/* Public surfaces share a restrained violet-to-rose light field. */
+:root {
+  --ap3k-public-studio: radial-gradient(ellipse at 18% 0%, #efe8ff 0%, transparent 46%), radial-gradient(ellipse at 95% 12%, #fbeaf5 0%, transparent 46%);
+  --ap3k-public-line: #e4dbee;
+  --ap3k-public-shadow: 0 22px 48px -37px #3b1f66a3, 0 3px 14px -10px #4e30853d;
+}
+html.dark {
+  --ap3k-public-studio: radial-gradient(ellipse at 18% 0%, #271a48 0%, transparent 46%), radial-gradient(ellipse at 95% 12%, #31192e 0%, transparent 46%);
+  --ap3k-public-line: #392e4c;
+  --ap3k-public-shadow: 0 25px 60px -40px #000c, 0 5px 16px -10px #0009;
+}
+.ap3k-public-atmosphere {
+  background-image: var(--ap3k-public-studio);
+  background-size: 100% min(680px, 100svh);
+  background-repeat: no-repeat;
+}

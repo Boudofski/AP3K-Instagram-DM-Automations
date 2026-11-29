@@ -494,3 +494,26 @@
 :global(.dark) .article p a:not(.button), :global(.dark) .article nav a:not(.button) {
   color: #c4b5fd;
 }
+
+.page, :global(html:not(.dark)) .commercialPage {
+  background-image: var(--ap3k-public-studio);
+  background-size: 100% min(740px, 100svh);
+  background-repeat: no-repeat;
+}
+.hero h1 { font-size: clamp(32px, 4.8vw, 56px); text-wrap: balance; }
+.hero p { text-wrap: pretty; }
+.article h1 { text-wrap: balance; }
+.article ul, .article ol { padding-inline-start: 22px; padding-inline-end: 0; }
+.article li { padding-inline-start: 3px; padding-inline-end: 0; }
+.article:lang(ar) :is(h1,h2,h3) { letter-spacing: normal; }
+:global(html:not(.dark)) .commercialArticle { border-color: var(--ap3k-public-line); box-shadow: var(--ap3k-public-shadow); }
+.commercialArticle > h1 { max-width: 23ch; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.15; }
+.commercialArticle > p { max-width: 69ch; }
+.commercialArticle > h1 + p { font-size: clamp(16px, 1.6vw, 19px); }
+.commercialArticle .contentSection { border-radius: 17px; }
+.faq details { border-radius: 12px; padding-inline: 14px; }
+.faq details[open] { background: color-mix(in srgb, var(--paper) 86%, var(--accent)); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq details[open] > p { animation: answer-arrival 200ms ease-out both; }
+}
+@keyframes answer-arrival { from { opacity: .6; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }

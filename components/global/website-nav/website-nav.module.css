@@ -26,3 +26,25 @@
   .mobile .join { flex: 1; min-width: 0; min-height: 44px; text-align: center; }
 }
 @media (max-width: 639px) { .nav { width: calc(100% - 32px); } }
+
+.nav {
+  top: 12px;
+  border: 1px solid var(--ap3k-public-line);
+  background: #ffffffde;
+  box-shadow: var(--ap3k-public-shadow);
+}
+:global(.dark) .nav { background: #181425ec; }
+.links > a[aria-current="page"] { color: #6726ca; }
+:global(.dark) .links > a[aria-current="page"] { color: #cfb3ff; }
+.toggle:hover { background: #9155ed15; }
+@media (max-width: 1023px) {
+  .nav { padding-block: 5px; }
+  .mobile:not([hidden]) > a:first-child { border-block-start: 1px solid var(--ap3k-public-line); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile:not([hidden]) { animation: menu-arrival 180ms cubic-bezier(.22,1,.36,1) both; }
+}
+@keyframes menu-arrival {
+  from { opacity: .4; translate: 0 -5px; }
+  to { opacity: 1; translate: 0 0; }
+}

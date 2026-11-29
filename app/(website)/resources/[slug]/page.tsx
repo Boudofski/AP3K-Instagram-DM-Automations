@@ -52,7 +52,7 @@ export default async function ResourcePage(props: Props) {
     },
   };
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
+    <div className="ap3k-public-atmosphere min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <WebsiteNav />
       <main className="mx-auto max-w-4xl px-4 pb-24 pt-16 sm:px-8">

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function CalculatorPage() {
   const schema = { "@context": "https://schema.org", "@type": "WebApplication", name: "Instagram Comment-to-DM Funnel Calculator", url: "https://ap3k.com/tools/instagram-comment-to-dm-calculator", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: metadata.description, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", "@id": "https://ap3k.com/#organization", name: "AP3K" } };
-  return <div className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
+  return <div className="ap3k-public-atmosphere min-h-screen bg-slate-50 text-slate-950 dark:bg-[#070808] dark:text-white">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <WebsiteNav />
     <main className="mx-auto max-w-5xl px-4 pb-24 pt-16 sm:px-8">
