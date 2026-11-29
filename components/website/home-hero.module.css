@@ -188,12 +188,9 @@
 
 @media (max-width: 767px) {
   .hero, .hero:lang(ar) {
-    /* Keep the next section off the first screen without clipping zoomed copy. */
-    min-height: 100svh;
     display: grid;
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    padding: calc(var(--ap3k-public-nav-space) + clamp(16px, 3.2svh, 30px)) clamp(14px, 4vw, 26px) 14px;
+    justify-items: center;
+    padding: calc(var(--ap3k-public-nav-space) + clamp(16px, 3svh, 28px)) clamp(14px, 4vw, 26px) 12px;
     text-align: center;
   }
   .content { width: 100%; max-width: 530px; margin-block: 0; }
@@ -203,7 +200,7 @@
     justify-self: center;
     width: 44px;
     height: 44px;
-    margin-top: 18px;
+    margin-top: 13px;
     border-radius: 50%;
     color: var(--hero-accent);
     background: color-mix(in srgb, var(--hero-accent) 9%, transparent);
@@ -212,19 +209,19 @@
   .scrollCue:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 3px; }
   .keywordAnimation, .hero:lang(ar) .keywordAnimation {
     justify-content: center;
-    padding: 0 0 11px;
+    padding: 0 0 10px;
   }
   .keywordMedia { display: none; }
   .localizedKeyword.phoneKeyword { display: flex; }
   .localizedKeyword, .hero:lang(ar) .localizedKeyword {
     justify-content: center;
-    min-height: 52px;
+    min-height: 44px;
     font-size: clamp(14px, 4vw, 17px);
     line-height: 1.6;
   }
   .title, .hero:lang(ar) .title {
     margin-inline: auto;
-    font-size: clamp(30px, 9.15vw, 49px);
+    font-size: clamp(29px, 8.65vw, 46px);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -234,17 +231,17 @@
   .hero:lang(ar) .title > span, .hero:lang(ar) .title strong { line-height: 1.35; }
   .description, .hero:lang(ar) .description {
     max-width: 37ch;
-    margin: 13px auto 0;
+    margin: 12px auto 0;
     font-size: clamp(14px, 4vw, 17px);
     line-height: 1.6;
     text-wrap: balance;
   }
-  .actions, .hero:lang(ar) .actions { justify-content: center; margin-top: 17px; }
-  .primary { width: min(100%, 290px); min-height: 48px; font-size: 17px; padding-inline: 14px; }
-  .trust, .hero:lang(ar) .trust { align-items: center; gap: 4px; margin-top: 24px; }
+  .actions, .hero:lang(ar) .actions { justify-content: center; margin-top: 16px; }
+  .primary { width: min(100%, 286px); min-height: 48px; font-size: 17px; padding-inline: 14px; }
+  .trust, .hero:lang(ar) .trust { align-items: center; gap: 4px; margin-top: 6px; }
   .trust p { font-size: 14px; line-height: 21px; }
   .portraits { height: 28px; }
-  .api, .hero:lang(ar) .api { justify-content: center; min-height: 36px; margin: 15px 0 0; }
+  .api, .hero:lang(ar) .api { justify-content: center; min-height: 36px; margin: 10px 0 0; }
   .partnerMark { width: 92px; }
 
   .heroProof {
@@ -252,17 +249,34 @@
     position: relative;
     isolation: isolate;
   }
+  /* Reserve a shallow preview lane so the screenshots never cover the CTA or proof. */
   .mobileScene {
-    /* A short swipe completes the phone motion, with no easing lag. */
-    --mobile-scroll: min(var(--scroll), 100);
+    --mobile-scroll: min(var(--scroll), 145);
     --mobile-comment: url("/media/hero/mobile-comment-light.webp");
     --mobile-dm: url("/media/hero/mobile-dm-light.webp");
     display: block;
-    position: absolute;
-    inset: 0 calc(-1 * clamp(14px, 4vw, 26px));
-    z-index: -1;
+    isolation: isolate;
+    position: relative;
+    width: min(100%, 338px);
+    height: clamp(91px, 27vw, 110px);
+    margin: 12px auto 0;
     overflow: hidden;
+    border-radius: 18px;
     pointer-events: none;
+  }
+  .mobileSignal {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--hero-border);
+    border-radius: 50%;
+    color: var(--hero-accent);
+    background: color-mix(in srgb, var(--hero-card) 72%, transparent);
   }
   :global(.dark) .mobileScene {
     --mobile-comment: url("/media/hero/mobile-comment-dark.webp");
@@ -271,18 +285,16 @@
   .mobileLeftWing, .mobileRightWing {
     position: absolute;
     inset-block: 0;
-    width: clamp(50px, calc((100% - 202px) / 2), 154px);
-    opacity: clamp(0, calc((100 - var(--mobile-scroll)) / 64), .95);
+    width: 42%;
+    opacity: calc(1 - var(--mobile-scroll) * .0015);
   }
   .mobileLeftWing {
     left: 0;
-    mask-image: linear-gradient(to right, #000 68%, transparent);
-    transform: translate(calc(var(--mobile-scroll) * -.81px), calc(var(--mobile-scroll) * .24px));
+    transform: translateX(calc(var(--mobile-scroll) * -.11px));
   }
   .mobileRightWing {
     right: 0;
-    mask-image: linear-gradient(to left, #000 68%, transparent);
-    transform: translate(calc(var(--mobile-scroll) * .81px), calc(var(--mobile-scroll) * .24px));
+    transform: translateX(calc(var(--mobile-scroll) * .11px));
   }
   .mobilePhoto, .mobileComment, .mobileDm {
     position: absolute;
@@ -290,38 +302,37 @@
     background-size: contain;
   }
   .mobilePhoto {
-    left: -34px;
-    top: 10px;
-    width: calc(100% + 18px);
-    height: 94px;
-    border-radius: 14px;
+    left: 13%;
+    top: 5%;
+    width: 48%;
+    height: 76%;
+    border-radius: 10px;
     border: 2px solid var(--hero-card);
     background: center 40% / cover no-repeat url("/media/hero/mobile-photo.webp");
-    transform: rotate(-13deg);
+    transform: rotate(-10deg);
   }
   .mobileComment {
-    left: -33px;
-    top: 58px;
-    width: calc(100% + 30px);
+    left: 2%;
+    bottom: 3%;
+    width: 95%;
     aspect-ratio: 330 / 179;
     background-image: var(--mobile-comment);
     transform: rotate(-4deg);
   }
   .mobileDm {
-    right: -24px;
-    top: 16px;
-    width: calc(100% + 22px);
-    height: 145px;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     background-image: var(--mobile-dm);
-    background-position: right center;
+    background-position: center;
   }
-
 }
 @media (max-width: 767px) and (max-height: 655px) {
-  .hero, .hero:lang(ar) { padding-block: calc(var(--ap3k-public-nav-space) + 10px) 12px; }
-  .trust, .hero:lang(ar) .trust { margin-top: 15px; }
-  .api, .hero:lang(ar) .api { margin-top: 9px; }
-  .scrollCue { margin-top: 10px; }
+  .hero, .hero:lang(ar) { padding-block: calc(var(--ap3k-public-nav-space) + 10px) 9px; }
+  .mobileScene { height: 86px; margin-top: 8px; }
+  .api, .hero:lang(ar) .api { margin-top: 7px; }
+  .scrollCue { margin-top: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .primary { transition: none; }
@@ -369,12 +380,7 @@
 }
 @media (max-width: 767px) {
   .hero:not(:lang(ar)) .title { overflow-wrap: break-word; }
-  .mobileLeftWing, .mobileRightWing {
-    width: clamp(62px, calc((100% - 194px) / 2), 155px);
-    opacity: clamp(0, calc((114 - var(--mobile-scroll)) / 82), .97);
-  }
-  .mobileLeftWing { mask-image: linear-gradient(to right, #000 76%, transparent); }
-  .mobileRightWing { mask-image: linear-gradient(to left, #000 76%, transparent); }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   .primary:active { transform: translateY(0) scale(.98); }
