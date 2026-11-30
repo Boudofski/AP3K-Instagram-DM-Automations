@@ -43,7 +43,8 @@ export default function HomeHero() {
   const [wideScene, setWideScene] = useState(false);
   const [desktopKeyword, setDesktopKeyword] = useState(false);
   const [keywordScene, setKeywordScene] = useState(0);
-  const playing = motionReady && reducedMotion === false && inView && pageVisible;
+  const visibleMotion = reducedMotion === false && inView && pageVisible;
+  const playing = motionReady && visibleMotion;
 
   useEffect(() => {
     // Load decorative desktop art only when it can be displayed. Rendering the
@@ -94,21 +95,21 @@ export default function HomeHero() {
   }, [playing, locale, desktopKeyword]);
 
   useEffect(() => {
-    if (!playing || (locale === "en" && desktopKeyword)) return;
+    if (!visibleMotion || (locale === "en" && desktopKeyword)) return;
     const timer = window.setInterval(
-      () => setKeywordScene((current) => (current + 1) % keywordCopy.keywords.length),
-      2800,
+      () => setKeywordScene((current) => (current + 1) % keywordCopy.scenes.length),
+      1900,
     );
     return () => window.clearInterval(timer);
-  }, [keywordCopy.keywords.length, playing, locale, desktopKeyword]);
+  }, [keywordCopy.scenes.length, visibleMotion, locale, desktopKeyword]);
 
   useEffect(() => {
     const element = section.current;
-    if (!element) return;
+    if (!element || !wideScene || reducedMotion !== false) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const offset = reducedMotion === false ? Math.max(0, Math.min(window.scrollY, 650)) : 0;
+      const offset = Math.max(0, Math.min(window.scrollY, 650));
       element.style.setProperty("--scroll", String(offset));
     };
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
@@ -117,11 +118,12 @@ export default function HomeHero() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.cancelAnimationFrame(frame);
+      element.style.removeProperty("--scroll");
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, wideScene]);
 
   return (
-    <section ref={section} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${styles.hero} ${locale === "ar" ? arabic.className : inter.className}`} data-playing={playing} aria-labelledby="home-hero-title">
+    <section ref={section} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${styles.hero} ${locale === "ar" ? arabic.className : inter.className}`} data-playing={visibleMotion} aria-labelledby="home-hero-title">
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.scene} role="img" aria-label={copy.demoDescription}>
         {wideScene && <ConversationCards side="left" />}
@@ -138,10 +140,13 @@ export default function HomeHero() {
               onError={() => setVideoReady(false)} data-ready={videoReady && playing} />
           </div> : null}
           <div className={`${styles.localizedKeyword} ${locale === "en" ? styles.phoneKeyword : ""}`} dir={locale === "ar" ? "rtl" : "ltr"}>
-            <span>{keywordCopy.prefix}{" "}
-              <strong key={`${locale}-${keywordScene}`}><bdi>{keywordCopy.keywords[keywordScene]}</bdi></strong>
-              {" "}{keywordCopy.suffix}
-            </span>
+            <div className={styles.keywordLines}>
+              {keywordCopy.scenes.map(({ keyword, suffix }, index) => (
+                <span className={styles.keywordLine} key={keyword} data-active={index === keywordScene}>
+                  {keywordCopy.prefix}{" "}<strong><bdi>{keyword}</bdi></strong>{" "}{suffix}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
         <h1 id="home-hero-title" className={styles.title}>
@@ -157,23 +162,9 @@ export default function HomeHero() {
           <div className={styles.actions}>
             <Link className={styles.primary} href={localizePublicPath("/sign-up", locale)}>{copy.cta}</Link>
           </div>
-          <div className={styles.mobileScene} role="img" aria-label={copy.demoDescription}>
-            <div className={styles.mobileLeftWing} aria-hidden="true">
-              <div className={styles.mobilePhoto} />
-              <div className={styles.mobileComment} />
-            </div>
-            <span className={styles.mobileSignal} aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <div className={styles.mobileRightWing} aria-hidden="true">
-              <div className={styles.mobileDm} />
-            </div>
-          </div>
           <div className={styles.trust}>
             <p>{copy.audience}</p>
-            <Image src="/media/hero/creator-portraits.webp" alt="" width={123} height={36} sizes="123px" className={styles.portraits} />
+            <Image src="/media/hero/creator-portraits.webp" alt="" width={123} height={36} loading="eager" sizes="123px" className={styles.portraits} />
           </div>
           <div className={styles.api}>
             <span className={styles.partnerMark} role="img" aria-label="Meta Business Partner" />
