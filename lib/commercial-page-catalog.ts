@@ -10,7 +10,6 @@ export type CommercialPage = {
   description: string;
   keyword: string;
   media: string;
-  video: string;
   mediaAlt: string;
   theme: "violet" | "blue" | "fuchsia" | "rose" | "cyan" | "indigo" | "pink" | "emerald" | "orange";
   proof: string;
@@ -36,7 +35,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Send useful, timely Instagram DMs after comments, story interactions, or incoming messages—and see every delivery in one clear workspace.",
     keyword: "GUIDE",
     media: "/images/docs/flow.webp",
-    video: "/media/instagram-features_04.mp4",
     mediaAlt: "AP3K product example showing a story interaction becoming an Instagram DM",
     theme: "violet",
     proof: "Use a supported trigger, write the message once, and let AP3K deliver the follow-up while intent is fresh.",
@@ -69,7 +67,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Match a keyword or any eligible new comment, publish a natural public reply, and optionally continue the conversation in DM.",
     keyword: "PRICE",
     media: "/images/docs/replies.webp",
-    video: "/media/instagram-features_01.mp4",
     mediaAlt: "AP3K product example showing Instagram comments and automated replies",
     theme: "blue",
     proof: "Keep the public acknowledgment and private follow-up independent, so every campaign does only what the audience expects.",
@@ -102,7 +99,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Automatically turn an eligible Instagram comment into a public acknowledgement, a private DM, or both—then deliver the exact link or resource promised in the post.",
     keyword: "LINK",
     media: "/images/docs/message.webp",
-    video: "/media/smm-templates_03.mp4",
     mediaAlt: "AP3K comment-to-DM example with an Instagram link button",
     theme: "fuchsia",
     proof: "A short comment-to-DM flow is easier to test, easier to understand, and more trustworthy for the person receiving it.",
@@ -135,7 +131,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Respond to the right comments and DMs with saved messages or paid AI—while keeping triggers, tone, and delivery limits under your control.",
     keyword: "DETAILS",
     media: "/images/docs/replies.webp",
-    video: "/media/smm-features_02.mp4",
     mediaAlt: "Instagram auto reply product example created with AP3K",
     theme: "rose",
     proof: "AP3K separates deterministic automation from AI, so a predictable saved reply never silently turns into generated copy.",
@@ -168,7 +163,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Turn eligible story interactions into organized DM follow-up for launches, resources, registrations, and product interest.",
     keyword: "STORY",
     media: "/images/docs/trigger.webp",
-    video: "/media/instagram-features_03.mp4",
     mediaAlt: "AP3K Instagram Story interaction and DM automation example",
     theme: "cyan",
     proof: "Keep the response close to the story context and give people one useful next step instead of a generic message.",
@@ -201,7 +195,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "AP3K is built for teams that want focused Instagram comment, story, and DM automation without learning a broad multi-channel flow builder.",
     keyword: "START",
     media: "/images/docs/create.webp",
-    video: "/media/templates_03-v2.mp4",
     mediaAlt: "AP3K focused Instagram automation product experience",
     theme: "indigo",
     proof: "Choose AP3K when a clear four-step Instagram workflow matters more than operating a broad cross-channel marketing platform.",
@@ -245,7 +238,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Automate Instagram comment replies and DMs on a real free plan: one connected account, five active automations, and 500 successful actions each month.",
     keyword: "FREE",
     media: "/images/docs/create.webp",
-    video: "/media/instagram-features_01.mp4",
     mediaAlt: "AP3K free Instagram automation campaign editor",
     theme: "violet",
     proof: "Build one useful comment-to-DM campaign, test it from another Instagram account, and measure real sends before deciding whether a paid plan is necessary.",
@@ -285,7 +277,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Deliver guides, links, launch details, and answers from Instagram comments and stories without spending the day repeating the same DM.",
     keyword: "CREATOR",
     media: "/images/docs/message.webp",
-    video: "/media/templates_05.mp4",
     mediaAlt: "Creator Instagram automation example with a direct-message link",
     theme: "pink",
     proof: "Keep the audience experience personal by automating the repeated delivery step while preserving the conversation for real replies.",
@@ -318,7 +309,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Use Instagram comments as a clear intent signal, then send the right resource, application, or booking step by DM.",
     keyword: "COACHING",
     media: "/images/docs/flow.webp",
-    video: "/media/smm-templates_02.mp4",
     mediaAlt: "Instagram coaching lead automation and DM example",
     theme: "emerald",
     proof: "A useful coaching flow answers the immediate request before asking the prospect to book or share more information.",
@@ -351,7 +341,6 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Respond to product interest on Instagram, send the correct page by DM, and track which campaign created the lead.",
     keyword: "SHOP",
     media: "/images/docs/message.webp",
-    video: "/media/ecom-features_01.mp4",
     mediaAlt: "Instagram ecommerce comment-to-product-link automation example",
     theme: "orange",
     proof: "Make the destination match the product shown in the post so the customer lands on the answer they expected.",

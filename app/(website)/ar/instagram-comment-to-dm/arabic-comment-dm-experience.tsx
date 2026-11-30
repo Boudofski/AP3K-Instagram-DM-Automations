@@ -187,20 +187,13 @@ export default function ArabicCommentDmExperience() {
               <div className={styles.orbTwo} aria-hidden="true" />
               <div className={styles.videoPhone}>
                 <div className={styles.phoneSpeaker} aria-hidden="true" />
-                <video
-                  muted
-                  loop
-                  playsInline
-                  autoPlay={!reduceMotion}
-                  preload="metadata"
-                  poster="/media/instagram-features_01-poster.webp"
-                  aria-label="فيديو يوضح الرد التلقائي على تعليقات إنستغرام"
-                >
-                  <source
-                    src="/media/instagram-features_01-phone.mp4"
-                    type="video/mp4"
-                  />
-                </video>
+                <Image
+                  src="/media/hero/mobile-dm-dark.webp"
+                  width={254}
+                  height={400}
+                  sizes="(max-width: 460px) 76vw, 345px"
+                  alt="مثال على رسالة خاصة تحتوي على رابط بعد تعليق في إنستغرام"
+                />
               </div>
               <motion.div
                 className={`${styles.floatCard} ${styles.commentFloat}`}

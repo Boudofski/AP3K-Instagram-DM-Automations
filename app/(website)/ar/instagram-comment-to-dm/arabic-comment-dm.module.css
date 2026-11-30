@@ -332,7 +332,7 @@
   content: "";
   pointer-events: none;
 }
-.videoPhone video {
+.videoPhone img {
   display: block;
   width: 100%;
   height: auto;
@@ -1085,7 +1085,7 @@
     width: min(290px, 76vw);
     border-radius: 38px;
   }
-  .videoPhone video,
+  .videoPhone img,
   .videoPhone::after {
     border-radius: 31px;
   }
