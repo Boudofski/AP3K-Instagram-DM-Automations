@@ -2,6 +2,8 @@
 
 Verified facts only. Each section says when it was checked. Update this file instead of relying on chat history. No secrets or customer personal data belong here.
 
+Use the [current integration map](integrations.md) for service ownership, production settings, and change checks. The snapshot below is historical.
+
 ## State checked 2026-11-16
 
 | Item | Verified value |
