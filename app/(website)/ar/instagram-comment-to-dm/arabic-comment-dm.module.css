@@ -332,12 +332,14 @@
   content: "";
   pointer-events: none;
 }
-.videoPhone video {
+.videoPhone img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 40 / 71;
   border-radius: 38px;
-  background: #000;
+  object-fit: cover;
+  object-position: right center;
 }
 .phoneSpeaker {
   position: absolute;
@@ -1085,7 +1087,7 @@
     width: min(290px, 76vw);
     border-radius: 38px;
   }
-  .videoPhone video,
+  .videoPhone img,
   .videoPhone::after {
     border-radius: 31px;
   }

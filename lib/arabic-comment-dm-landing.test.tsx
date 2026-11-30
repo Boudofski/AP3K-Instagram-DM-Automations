@@ -26,7 +26,9 @@ describe("Arabic comment-to-DM acquisition page", () => {
     expect(html).toContain('lang="ar"');
     expect(html).toContain('dir="rtl"');
     expect(html).toContain("علّقوا على الريلز");
-    expect(html).toContain("instagram-features_01-phone.mp4");
+    expect(html).toContain("معاينة رسالة خاصة تلقائية تحتوي على رابط في AP3K");
+    expect(html).toContain("message.webp");
+    expect(html).not.toContain("instagram-features_01-phone.mp4");
     expect(html).toContain("هذا هو المنتج الحقيقي");
     expect(html).toContain("500 عملية تلقائية ناجحة شهريًا");
     expect(html).toContain("خمس عمليات أتمتة نشطة");
