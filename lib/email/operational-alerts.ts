@@ -1,6 +1,7 @@
 import { currentIntegrationIncident, integrationAlertSelect } from "./integration-alert-state";
 import { client } from "@/lib/prisma";
-import { enqueueOwnerAlert, notifyOwnerAlert } from "@/lib/email/owner-alerts";
+import type { OwnerAlert } from "./owner-alert-content";
+import { enqueueOwnerAlert, findRecordedOwnerAlertKeys, notifyOwnerAlert } from "@/lib/email/owner-alerts";
 
 type DeliveryFailure = {
   automationId: string;
@@ -150,22 +151,17 @@ export async function scanOperationalIntegrationAlerts() {
         userId: true,
         instagramUsername: true,
         reconnectRequired: true,
-        oauthLastError: true,
-        oauthLastErrorAt: true,
-        webhookSubscriptionError: true,
-        webhookSubscriptionLastAttemptedAt: true,
         User: { select: { email: true, firstname: true, lastname: true } },
-        _count: { select: { automations: { where: { active: true, archivedAt: null } } } },
       },
     });
-    let queued = 0;
+    const alerts: OwnerAlert[] = [];
     for (const integration of integrations) {
       const current = currentIntegrationIncident(integration);
       if (!current) continue;
       const incidentAt = current.at;
       const incident = current.key;
       const account = integration.instagramUsername ? `@${integration.instagramUsername}` : "Instagram account";
-      const row = await enqueueOwnerAlert({
+      alerts.push({
         kind: "system",
         integrationIncident: { integrationId: integration.id, key: incident },
         title: `${account}: ${current.kind === "authorization" ? "reconnect Instagram" : "webhook setup needs review"}`,
@@ -179,7 +175,16 @@ export async function scanOperationalIntegrationAlerts() {
           ? "The account is marked as requiring reconnection. Open the account in AP3K and reconnect Instagram, then verify a new interaction."
           : "AP3K could not complete webhook setup with Meta. Review the subscription configuration and permissions in the admin dashboard. This setup error is not proof that the Instagram login has expired or that every automation has stopped.",
       });
-      if (row) queued++;
+    }
+    const recorded = await findRecordedOwnerAlertKeys("system", alerts.map(alert => alert.key)).catch(() => {
+      // This lookup is an optimization, so still try the original enqueue if it fails.
+      console.warn("[operational-alert] integration alert lookup unavailable; falling back to enqueue");
+      return new Set<string>();
+    });
+    let queued = 0;
+    for (const alert of alerts) {
+      if (recorded.has(alert.key)) continue;
+      if (await enqueueOwnerAlert(alert)) queued++;
     }
     return { scanned: integrations.length, queued };
   } catch (error) {
