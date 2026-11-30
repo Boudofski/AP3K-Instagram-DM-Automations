@@ -225,13 +225,76 @@ export const HOME_HERO_COPY: Record<Locale, HomeHeroCopy> = {
   },
 };
 
-/** Live text keeps the same liquid animation translatable in every language. */
-export const KEYWORD_ANIMATION_COPY: Record<Locale, { prefix: string; suffix: string; keywords: readonly string[] }> = {
-  en: { prefix: "Comment", suffix: "to get the product link", keywords: ["buy", "link", "shop"] },
-  ar: { prefix: "علّق بكلمة", suffix: "ليصلك رابط المنتج", keywords: ["شراء", "رابط", "تسوّق"] },
-  fr: { prefix: "Commentez", suffix: "pour recevoir le lien du produit", keywords: ["achat", "lien", "boutique"] },
-  es: { prefix: "Comenta", suffix: "para recibir el enlace del producto", keywords: ["comprar", "enlace", "tienda"] },
-  de: { prefix: "Kommentiere", suffix: "und erhalte den Produktlink", keywords: ["kaufen", "Link", "Shop"] },
-  nl: { prefix: "Reageer met", suffix: "en ontvang de productlink", keywords: ["kopen", "link", "winkel"] },
-  pt: { prefix: "Comente", suffix: "para receber o link do produto", keywords: ["comprar", "link", "loja"] },
+/** Keywords and their promise change together, using the English desktop demo as the reference. */
+type KeywordScene = Readonly<{ keyword: string; suffix: string }>;
+type KeywordAnimationCopy = Readonly<{ prefix: string; scenes: readonly KeywordScene[] }>;
+
+function keywordScenes(prefix: string, pairs: readonly (readonly [string, string])[]): KeywordAnimationCopy {
+  return { prefix, scenes: pairs.map(([keyword, suffix]) => ({ keyword, suffix })) };
+}
+
+export const KEYWORD_ANIMATION_COPY: Record<Locale, KeywordAnimationCopy> = {
+  en: keywordScenes("Comment", [
+    ["buy", "to get the product link"],
+    ["discount", "and I’ll share the deal"],
+    ["drop", "and I’ll slide the info"],
+    ["freebie", "for a surprise"],
+    ["fashion", "to unlock the drop"],
+    ["link", "and I’ll send it over"],
+    ["shop", "to browse the collection"],
+  ]),
+  ar: keywordScenes("علّق بكلمة", [
+    ["شراء", "ليصلك رابط المنتج"],
+    ["خصم", "ليصلك العرض"],
+    ["جديد", "لأرسل لك التفاصيل"],
+    ["هدية", "لتصلك مفاجأة"],
+    ["موضة", "لتكتشف التشكيلة الجديدة"],
+    ["رابط", "لأرسل لك الرابط"],
+    ["تسوّق", "لتتصفّح المجموعة"],
+  ]),
+  fr: keywordScenes("Commentez", [
+    ["achat", "pour recevoir le lien du produit"],
+    ["réduction", "et je vous envoie l’offre"],
+    ["nouveauté", "et je vous envoie les infos"],
+    ["cadeau", "pour recevoir une surprise"],
+    ["mode", "pour découvrir le lancement"],
+    ["lien", "et je vous envoie le lien"],
+    ["boutique", "pour parcourir la collection"],
+  ]),
+  es: keywordScenes("Comenta", [
+    ["comprar", "para recibir el enlace del producto"],
+    ["descuento", "y te envío la oferta"],
+    ["novedad", "y te envío los detalles"],
+    ["regalo", "para recibir una sorpresa"],
+    ["moda", "para descubrir el lanzamiento"],
+    ["enlace", "y te lo envío"],
+    ["tienda", "para ver la colección"],
+  ]),
+  de: keywordScenes("Kommentiere", [
+    ["kaufen", "und erhalte den Produktlink"],
+    ["Rabatt", "und ich sende dir das Angebot"],
+    ["neu", "und ich schicke dir die Infos"],
+    ["Geschenk", "für eine Überraschung"],
+    ["Mode", "und entdecke den neuen Drop"],
+    ["Link", "und ich schicke ihn dir"],
+    ["Shop", "und stöbere in der Kollektion"],
+  ]),
+  nl: keywordScenes("Reageer met", [
+    ["kopen", "en ontvang de productlink"],
+    ["korting", "en ik stuur je de aanbieding"],
+    ["nieuw", "en ik stuur je de details"],
+    ["cadeau", "voor een verrassing"],
+    ["mode", "en ontdek de nieuwe drop"],
+    ["link", "en ik stuur hem door"],
+    ["winkel", "om de collectie te bekijken"],
+  ]),
+  pt: keywordScenes("Comente", [
+    ["comprar", "para receber o link do produto"],
+    ["desconto", "e envio-lhe a oferta"],
+    ["novidade", "e envio-lhe os detalhes"],
+    ["brinde", "para receber uma surpresa"],
+    ["moda", "para descobrir o lançamento"],
+    ["link", "e envio-lhe o link"],
+    ["loja", "para explorar a coleção"],
+  ]),
 };

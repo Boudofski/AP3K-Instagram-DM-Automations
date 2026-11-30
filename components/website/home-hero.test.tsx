@@ -13,6 +13,12 @@ describe('localized hero animation', () => {
       state.locale = locale;
       const html = renderToStaticMarkup(<HomeHero />);
       const copy = KEYWORD_ANIMATION_COPY[locale];
+      expect(copy.scenes).toHaveLength(7);
+      expect(new Set(copy.scenes.map(scene => scene.suffix)).size).toBe(copy.scenes.length);
+      for (const { keyword, suffix } of copy.scenes) {
+        expect(html).toContain(`<bdi>${keyword}</bdi></strong> ${suffix}</span>`);
+      }
+      expect(html.match(/data-active="true"/g)).toHaveLength(1);
       if (locale === 'en') {
         expect(html).not.toContain('comment-water-drop-poster.webp');
         expect(html).toContain(copy.prefix);
@@ -21,8 +27,8 @@ describe('localized hero animation', () => {
         return;
       }
       expect(html).toContain(copy.prefix);
-      expect(html).toContain(copy.suffix);
-      expect(html).toContain(`<bdi>${copy.keywords[0]}</bdi>`);
+      expect(html).toContain(copy.scenes[0].suffix);
+      expect(html).toContain(`<bdi>${copy.scenes[0].keyword}</bdi>`);
       expect(html).toContain(`dir="${locale === 'ar' ? 'rtl' : 'ltr'}"`);
       expect(html).not.toContain('<video');
       expect(html).not.toContain('to get the product link');
