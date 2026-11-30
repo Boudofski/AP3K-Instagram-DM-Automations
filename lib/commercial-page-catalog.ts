@@ -285,7 +285,7 @@ export const COMMERCIAL_PAGES: CommercialPage[] = [
     description: "Deliver guides, links, launch details, and answers from Instagram comments and stories without spending the day repeating the same DM.",
     keyword: "CREATOR",
     media: "/images/docs/message.webp",
-    video: "/media/templates_05.mp4",
+    video: "/automation-guides/comment.mp4",
     mediaAlt: "Creator Instagram automation example with a direct-message link",
     theme: "pink",
     proof: "Keep the audience experience personal by automating the repeated delivery step while preserving the conversation for real replies.",
