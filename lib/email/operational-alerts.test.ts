@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ findUnique: vi.fn(), enqueue: vi.fn(), notify: vi.fn(), integrations: vi.fn() }));
+const mocks = vi.hoisted(() => ({ findUnique: vi.fn(), enqueue: vi.fn(), notify: vi.fn(), integrations: vi.fn(), recorded: vi.fn() }));
 vi.mock("@/lib/prisma", () => ({ client: { automation: { findUnique: mocks.findUnique }, integrations: { findMany: mocks.integrations } } }));
-vi.mock("@/lib/email/owner-alerts", () => ({ enqueueOwnerAlert: mocks.enqueue, notifyOwnerAlert: mocks.notify }));
+vi.mock("@/lib/email/owner-alerts", () => ({ enqueueOwnerAlert: mocks.enqueue, findRecordedOwnerAlertKeys: mocks.recorded, notifyOwnerAlert: mocks.notify }));
 
 import { classifyOperationalFailure, enqueueOperationalDeliveryAlert, scanOperationalIntegrationAlerts } from "./operational-alerts";
 
@@ -17,6 +17,7 @@ beforeEach(() => {
     User: { email: "creator@example.com", firstname: "Ada", lastname: "Creator" },
   });
   mocks.enqueue.mockResolvedValue({ id: "delivery-1" });
+  mocks.recorded.mockResolvedValue(new Set());
 });
 
 describe("operational Instagram alerts", () => {
@@ -58,4 +59,18 @@ it("describes a current subscription failure without claiming every automation s
   expect(alert.title).toContain("webhook setup");
   expect(alert.detail).not.toMatch(/status=|code=|subscribed_fields|59/);
   expect(alert.integrationIncident.integrationId).toBe("ig");
+});
+
+it("skips recorded incidents while still queueing new ones in the same scan", async () => {
+  const incident = {
+    status: "CONNECTED", reconnectRequired: true, webhookSubscriptionSubscribed: true,
+    oauthLastErrorAt: new Date("2026-11-30T05:00:00Z"),
+  };
+  mocks.integrations.mockResolvedValue([{ ...incident, id: "old" }, { ...incident, id: "new" }]);
+  mocks.recorded.mockResolvedValue(new Set(["integration-health:old:authorization:2026-11-30T05:00:00.000Z"]));
+  expect(await scanOperationalIntegrationAlerts()).toEqual({ scanned: 2, queued: 1 });
+  expect(mocks.recorded).toHaveBeenCalledTimes(1);
+  expect(mocks.enqueue).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+    key: "integration-health:new:authorization:2026-11-30T05:00:00.000Z",
+  }));
 });

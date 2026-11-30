@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { EmailDelivery } from "@prisma/client";
 import { ownerAlertContent, ownerAlertConfiguration, type OwnerAlert } from "./owner-alert-content";
 
-const mocks = vi.hoisted(() => ({ findUnique: vi.fn(), upsert: vi.fn(), findFirst: vi.fn(), updateMany: vi.fn(), update: vi.fn(), send: vi.fn(), integration: vi.fn() }));
+const mocks = vi.hoisted(() => ({ findUnique: vi.fn(), upsert: vi.fn(), findFirst: vi.fn(), findMany: vi.fn(), updateMany: vi.fn(), update: vi.fn(), send: vi.fn(), integration: vi.fn() }));
 vi.mock("@/lib/prisma", () => ({ client: { emailDelivery: mocks, integrations: { findUnique: mocks.integration } } }));
 vi.mock("resend", () => ({ Resend: class { emails = { send: mocks.send }; } }));
 vi.mock("./render", () => ({ renderAp3kEmail: vi.fn(async () => ({ subject: "Owner update", html: "<p>Customer update</p>", text: "Customer update" })) }));
-import { canAttemptOwnerAlert, deliverOwnerAlert, enqueueOwnerAlert, ownerAlertKey } from "./owner-alerts";
+import { canAttemptOwnerAlert, deliverOwnerAlert, enqueueOwnerAlert, findRecordedOwnerAlertKeys, ownerAlertKey } from "./owner-alerts";
 
 const alert: OwnerAlert = { kind: "signup", key: "user-1", occurredAt: "2026-09-20T12:00:00Z", email: "customer@example.com" };
 function row(overrides: Partial<EmailDelivery> = {}): EmailDelivery {
@@ -69,4 +69,16 @@ it("suppresses a queued connection alert after recovery without sending", async 
   expect(await deliverOwnerAlert("delivery-1")).toBe("skipped");
   expect(mocks.send).not.toHaveBeenCalled();
   expect(mocks.updateMany.mock.calls[0][0].data.errorCode).toBe("incident_resolved");
+});
+
+it("finds only existing keys for the configured owner and alert kind in one read", async () => {
+  const existing = ownerAlertKey({ kind: "system", key: "old" }, "owner@example.com");
+  const missing = ownerAlertKey({ kind: "system", key: "new" }, "owner@example.com");
+  mocks.findMany.mockResolvedValue([{ idempotencyKey: existing }]);
+  expect(await findRecordedOwnerAlertKeys("system", ["old", "new"])).toEqual(new Set(["old"]));
+  expect(mocks.findMany).toHaveBeenCalledExactlyOnceWith({
+    where: { idempotencyKey: { in: [existing, missing] } },
+    select: { idempotencyKey: true },
+  });
+  expect(mocks.upsert).not.toHaveBeenCalled();
 });

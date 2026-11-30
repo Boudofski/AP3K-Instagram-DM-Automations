@@ -17,6 +17,20 @@ const MAX_RETRY_AGE = 23 * 60 * 60 * 1000;
 export function ownerAlertKey(alert: Pick<OwnerAlert, "kind" | "key">, recipient: string) {
   return `ap3k:owner:${alert.kind}:${createHash("sha256").update(`${recipient}:${alert.key}`).digest("hex")}`;
 }
+/** A read-only batch lookup for the polling worker; enqueue still handles races. */
+export async function findRecordedOwnerAlertKeys(kind: OwnerAlert["kind"], alertKeys: readonly string[], db: QueueDb = client) {
+  const config = ownerAlertConfiguration();
+  if (!config.enabled || !alertKeys.length) return new Set<string>();
+  const keys = new Map(alertKeys.map(key => [ownerAlertKey({ kind, key }, config.recipient), key]));
+  const rows = await db.emailDelivery.findMany({
+    where: { idempotencyKey: { in: [...keys.keys()] } },
+    select: { idempotencyKey: true },
+  });
+  return new Set(rows.flatMap(row => {
+    const key = keys.get(row.idempotencyKey);
+    return key === undefined ? [] : [key];
+  }));
+}
 export async function enqueueOwnerAlert(alert: OwnerAlert, db: QueueDb = client) {
   const config = ownerAlertConfiguration();
   if (!config.enabled) return null;
