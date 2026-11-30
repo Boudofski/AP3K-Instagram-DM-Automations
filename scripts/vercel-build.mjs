@@ -26,6 +26,30 @@ function runMigrationWithRetry(command, args, env) {
   }
 }
 
+// Preview migrations are opt-in and may only use our dedicated empty database.
+const previewId = process.env.VERCEL_ENV === "preview" && process.env.AP3K_PREVIEW_DB_ID;
+if (previewId) {
+  try {
+    const runtime = new URL(process.env.DATABASE_URL);
+    const direct = new URL(process.env.DATABASE_URL_UNPOOLED);
+    const runtimeHost = runtime.hostname.replace(/-pooler(?=\.)/, "");
+    if (!/^ep-[a-z0-9-]+$/.test(previewId) ||
+        !direct.hostname.endsWith(".neon.tech") ||
+        direct.hostname.split(".")[0] !== previewId ||
+        runtimeHost !== direct.hostname ||
+        [runtime, direct].some(url => !["postgres:", "postgresql:"].includes(url.protocol) || url.pathname !== "/ap3k_preview")) {
+      throw new Error("unexpected preview database");
+    }
+  } catch {
+    console.error("Preview build stopped: database does not match the dedicated AP3K preview endpoint.");
+    process.exit(1);
+  }
+  runOrExit(process.platform === "win32" ? "npx.cmd" : "npx", ["prisma", "migrate", "deploy"], {
+    ...process.env,
+    DATABASE_URL: migrationUrl(process.env),
+  });
+}
+
 if (process.env.VERCEL_ENV === "production") {
   if (!process.env.DATABASE_URL) {
     console.error("Production build stopped: DATABASE_URL is not configured.");
