@@ -187,20 +187,14 @@ export default function ArabicCommentDmExperience() {
               <div className={styles.orbTwo} aria-hidden="true" />
               <div className={styles.videoPhone}>
                 <div className={styles.phoneSpeaker} aria-hidden="true" />
-                <video
-                  muted
-                  loop
-                  playsInline
-                  autoPlay={!reduceMotion}
-                  preload="metadata"
-                  poster="/media/instagram-features_01-poster.webp"
-                  aria-label="فيديو يوضح الرد التلقائي على تعليقات إنستغرام"
-                >
-                  <source
-                    src="/media/instagram-features_01-phone.mp4"
-                    type="video/mp4"
-                  />
-                </video>
+                <Image
+                  src="/images/docs/message.webp"
+                  alt="معاينة رسالة خاصة تلقائية تحتوي على رابط في AP3K"
+                  width={1363}
+                  height={936}
+                  sizes="(max-width: 900px) 290px, 345px"
+                  priority
+                />
               </div>
               <motion.div
                 className={`${styles.floatCard} ${styles.commentFloat}`}
